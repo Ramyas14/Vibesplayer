@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood Quote & Music Player</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      transition: background 0.5s;
+      padding: 50px;
+    }
+    h1 {
+      color: #333;
+    }
+    #quote {
+      font-size: 20px;
+      margin: 20px 0;
+      font-style: italic;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      background: #007bff;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    audio {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Mood-Based Quote & Music 🎶</h1>
+  <p id="quote">Click the button to get inspired!</p>
+  <button onclick="changeMood()">Change Mood</button>
+  <audio id="music" controls></audio>
+
+  <script>
+    const moods = [
+      {
+        quote: "Happiness is not by chance, but by choice.",
+        color: "#ffe066",
+        music: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+      },
+      {
+        quote: "Calm mind brings inner strength.",
+        color: "#a3d2ca",
+        music: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+      },
+      {
+        quote: "Love is the beauty of the soul.",
+        color: "#ffb6b9",
+        music: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+      },
+      {
+        quote: "Laughter is timeless, imagination has no age.",
+        color: "#d4a5a5",
+        music: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+      }
+    ];
+
+    function changeMood() {
+      const randomMood = moods[Math.floor(Math.random() * moods.length)];
+      document.body.style.background = randomMood.color;
+      document.getElementById("quote").textContent = randomMood.quote;
+      const musicPlayer = document.getElementById("music");
+      musicPlayer.src = randomMood.music;
+      musicPlayer.play();
+    }
+  </script>
+</body>
+</html>
